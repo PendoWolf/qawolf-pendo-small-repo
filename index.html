@@ -65,6 +65,14 @@
   <button type="button">+</button>
   <script>
     const n = document.getElementById("n");
-    document.querySelector("button").onclick = () => n.textContent++;
+    document.querySelector("button").onclick = () => {
+      const previousValue = Number(n.textContent);
+      n.textContent = previousValue + 1;
+      // Track that the displayed count went up by 1
+      pendo.track("Counter value increased", {
+        previous_value: previousValue,
+        new_value: previousValue + 1,
+      });
+    };
   </script>
 </html>
